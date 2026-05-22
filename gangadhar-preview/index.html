@@ -9,13 +9,15 @@
   <script>
     (async () => {
       const base = 'https://cdn.jsdelivr.net/gh/imsaikumar2x/imsaikumar-portfolio@main';
+      const resumeUrl = `${base}/public/resume.pdf`;
       const response = await fetch(`${base}/index.html`);
       let html = await response.text();
+      const loader = `<script type="module">\n        const base = '${base}';\n        const resumeUrl = '${resumeUrl}';\n        let js = await fetch(base + '/src/main.js').then((response) => response.text());\n        js = js.replaceAll("'/resume.pdf'", "'" + resumeUrl + "'");\n        const moduleUrl = URL.createObjectURL(new Blob([js], { type: 'text/javascript' }));\n        await import(moduleUrl);\n      <\/script>`;
       html = html
         .replaceAll('href="/src/style.css"', `href="${base}/src/style.css"`)
-        .replaceAll('src="/src/main.js"', `src="${base}/src/main.js"`)
-        .replaceAll('href="/resume.pdf"', `href="${base}/public/resume.pdf"`)
-        .replaceAll('src="/images/', `src="${base}/public/images/`);
+        .replaceAll('src="/images/', `src="${base}/public/images/`)
+        .replaceAll('href="/resume.pdf"', `href="${resumeUrl}"`)
+        .replace('<script type="module" src="/src/main.js"></script>', loader);
       document.open();
       document.write(html);
       document.close();
