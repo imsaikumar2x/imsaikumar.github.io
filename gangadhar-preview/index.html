@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gangadhar Portfolio Preview</title>
+</head>
+<body>
+  <script>
+    (async () => {
+      const base = 'https://cdn.jsdelivr.net/gh/imsaikumar2x/imsaikumar-portfolio@main';
+      const response = await fetch(`${base}/index.html`);
+      let html = await response.text();
+      html = html
+        .replaceAll('href="/src/style.css"', `href="${base}/src/style.css"`)
+        .replaceAll('src="/src/main.js"', `src="${base}/src/main.js"`)
+        .replaceAll('href="/resume.pdf"', `href="${base}/public/resume.pdf"`)
+        .replaceAll('src="/images/', `src="${base}/public/images/`);
+      document.open();
+      document.write(html);
+      document.close();
+    })().catch((error) => {
+      document.body.innerHTML = `<pre style="font:16px/1.5 system-ui; padding:24px; white-space:pre-wrap;">Unable to load preview. ${error}</pre>`;
+    });
+  </script>
+</body>
+</html>
