@@ -11,15 +11,13 @@
       const base = 'https://cdn.jsdelivr.net/gh/imsaikumar2x/imsaikumar-portfolio@main';
       const resumeUrl = `${base}/public/resume.pdf`;
       const logoSrc = 'data:image/webp;base64,UklGRhoFAABXRUJQVlA4IA4FAABQHACdASpwACgAPlEkjkWjoiETGgYcOAUEtgBffLx/VehEyt0b8i/yM6J/jfv5yrJR/Rf10/MfmB/bu1X5hH6r9IDzAfsB+nfsZ/5v2Sfrd/qvcA/T7rIvQF/iP9+/93rnftB8IX7h/uF7N3/zzkfsr/o/47WK/+F/KT8ctRH/bKdf/VfNz4hv/LeoR/U/+R6Wv+x5nvmz0XP+Cq0t6qPIcXInbFLH41LIU0ckjU3obJMRoCwxLOJi0fWCTG4aoOQobkIYYVBgxEtJfobWFt1rZepPL/hOM+nJq6fzCAXOPsjJkx85THSHNKGQAP7zHoOsO8L+O1WOnveJgJgHlohfPpQazZWYPS6frwtLUOAqy4WP2csYG1b/ADktPEJGy6KGkpV+/QrOXcukRMO1VM19z1Wp++ED2BA7dVEEubs9ml8DSKDpCHPFjO4fhfT6okmgLxQKLoJrif4b9OsQ5rA7uZ3WkPoEmIPPgCWP2YuFrgSoe7ZlUhsw0yu4mLKFD55sW+YfeAFJMc5TWnX4eFQCqCqQL0BUlEwb7PqJRGoyqao47rQkKhuf0tOFw8qDS9wj81mMDdlMBRHBqEWBkhwGkd5ujXM5qgc9VYOXwljxxJY/33CSqSsra+4+fTfaTn/ZgFSxOakd0DsUX8Hn80fUhtGgE8cEy9a7Q4HZlkzuHxG+Dql72V+LRKh8fKiIsolnarHPb3lzh9GdF0qN95ijPp4wjf/IfUvb5qxqCBw8lS2dg/2FB/oBNAdb+AYvUaS1XO3NarwgTZ5fw8zCfhQwpkWmWn5hYnu/s+I1wnb/dX4pS3x8z8A6I3oyESTIQbkxjW0ZUTXssnx2Ey6O9plUU166ByY0hR3JjU024BUfIGmmREMDGTfDn4EwihDmlv2ZC3kXrOXbdzD1qen71ROvLvijWZKmPEBuJntvPOcsI4R+/74xa+a1V5gxj0c6l0Cf2DT+F1/TeF7Deo9gzLvMXaT3pfYD+iP//n4/7FDbEOw5FV3aZeVPfYVkbiV3VgrzLCP1RD3AoqXkjP/HVhU2cBDjyzQZ0DJdsCsridPoaqxbTGJcGCu0mS4qxpZ1KzrGaTGl8FKOCg4bo/DABq5BLY7P46Pr4EEW9vP81s1NNq0Czd/kOWbWGWbYZ03aIG7bnRIZkbi99H+77hnLLHnhYHfZY3DQcj46NG2bohd6+9TbwK8cLCq3t6r6datFncF4smcfrz23GH5vT7bNLKmiklwVWVU78SglhcfuAu4N7gsaHzB1VYOVGtii3STqVQ3MYCOGmd0tg9u1Ocq0Z78jCPjiHBn0UO8/9bwhE31jCIuqFgKT1UoAlJMunGwYbaSkH++gB/9p7LQ6i8U2s5UjP+LMPcL/5+JWSX2cGhyZHTl+dtuwit9TWegoP7/IfXLa+1faTHHykGVAMPf05heQtjf7mO9tv/kDDujr9M13kjjjCgJqwSz1TrdtpBBaiVBixZ0rgAVRGa6LueLuP5497H036rVoJ4WOi1cNKYEPn8DA1F2xHfcN9ciUO8KchhkBm3WfKhA0KlAgFsqOBydq9M3HaIc0KtQ8e9j6jgoDq9rJ/YsdKRSRi8D1Rb3Sl6vbjtVFilq6PwVmltiaCuP9KaTJfQuGBox1J87IZv5ZVHRPJdqMs7J7wW7j17G+E1UplDx0SdXO+VuD78H/5A8XgLGTIi74iToWtD8f6B0UwIDwCsB7fVmjba/gQAAA';
-      const response = await fetch(`${base}/index.html`);
-      let html = await response.text();
-      const navLogo = `<a href="#hero" class="nav-logo nav-logo-image magnetic" aria-label="Sai Kumar Gottapu home"><img src="${logoSrc}" alt="GSK"></a>`;
+      let html = await fetch(`${base}/index.html`).then((response) => response.text());
       const logoCss = `<style>
         .nav-logo-image { width: 112px; height: 40px; overflow: hidden; border: 1px solid var(--border); background: #e80000; padding: 0; }
         .nav-logo-image img { width: 100%; height: 100%; display: block; object-fit: cover; }
         .nav-logo-image:hover { border-color: var(--accent); }
       </style>`;
-      const loader = `<script type="module">\n        const base = '${base}';\n        const resumeUrl = '${resumeUrl}';\n        let js = await fetch(base + '/src/main.js').then((response) => response.text());\n        js = js.replaceAll("'/resume.pdf'", "'" + resumeUrl + "'");\n        js = js.replace('GANGADHAR KALAKOTA - Neo-Brutalist Interactivity', 'SAI KUMAR GOTTAPU - Neo-Brutalist Interactivity');\n        const statusPairs = [\n          ['"Available in Germany"', '"Available in Toronto - Canada"'],\n          ['"Bereit in Deutschland"', '"Open to UX opportunities"'],\n          ['"Klaar voor actie"', '"Research mode active"'],\n          ['"Compiling pipelines..."', '"Mapping user journeys..."'],\n          ['"Daten-Pipelines werden gebaut..."', '"Synthesizing research insights..."'],\n          ['"Optimizing neural nets..."', '"Refining interaction flows..."'],\n          ['"Kaffee-Status: KRITISCH"', '"Double-double status: critical"'],\n          ['"Analyzing market shifts..."', '"Studying user behavior..."'],\n          ['"Deploying to the moon..."', '"Shipping to devs to ruin..."'],\n          ['"Debugging the matrix..."', '"Untangling complex flows..."'],\n          ['"Cloud-Architectuur wordt geladen..."', '"Design system loading..."'],\n          ['"Analysing business value..."', '"Designing for clarity..."'],\n          ['"Systeem aan het optimaliseren..."', '"Improving product usability..."'],\n          ['"Ready for deployment"', '"Ready for collaboration"'],\n          ['"Warten auf Input..."', '"Listening to users..."'],\n          ['"Data-gedreven besluitvorming"', '"Evidence-led design decisions"']\n        ];\n        statusPairs.forEach(([from, to]) => { js = js.replace(from, to); });\n        js = js.replace('> Booting G.K. Portfolio Kernel v2.0...', '> Booting GSK Portfolio Kernel v2.0...');\n        const moduleUrl = URL.createObjectURL(new Blob([js], { type: 'text/javascript' }));\n        await import(moduleUrl);\n      <\/script>`;
+      const navLogo = `<a href="#hero" class="nav-logo nav-logo-image magnetic" aria-label="Sai Kumar Gottapu home"><img src="${logoSrc}" alt="GSK"></a>`;
       html = html
         .replace('<title>Hema Sai Gangadhar Reddy Kalakota | Cloud & Analytics</title>', '<title>Sai Kumar Gottapu | UX Designer & Researcher</title>')
         .replace('<meta name="description" content="Business Analytics & Cloud Engineering Portfolio." />', '<meta name="description" content="UX Designer & Researcher portfolio." />')
@@ -34,11 +32,37 @@
         .replace('© 2026 Hema Sai Gangadhar Reddy Kalakota', '© 2026 Sai Kumar Gottapu')
         .replaceAll('href="/src/style.css"', `href="${base}/src/style.css"`)
         .replaceAll('src="/images/', `src="${base}/public/images/`)
-        .replaceAll('href="/resume.pdf"', `href="${resumeUrl}"`)
-        .replace('<script type="module" src="/src/main.js"></script>', loader);
-      document.open();
-      document.write(html);
-      document.close();
+        .replaceAll('href="/resume.pdf"', `href="${resumeUrl}"`);
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, 'text/html');
+      const oldModule = doc.querySelector('script[type="module"]');
+      if (oldModule) oldModule.remove();
+      document.documentElement.replaceWith(document.importNode(doc.documentElement, true));
+      let js = await fetch(`${base}/src/main.js`).then((response) => response.text());
+      js = js.replaceAll("'/resume.pdf'", `'${resumeUrl}'`);
+      js = js.replace('GANGADHAR KALAKOTA - Neo-Brutalist Interactivity', 'SAI KUMAR GOTTAPU - Neo-Brutalist Interactivity');
+      const statusPairs = [
+        ['"Available in Germany"', '"Available in Toronto - Canada"'],
+        ['"Bereit in Deutschland"', '"Open to UX opportunities"'],
+        ['"Klaar voor actie"', '"Research mode active"'],
+        ['"Compiling pipelines..."', '"Mapping user journeys..."'],
+        ['"Daten-Pipelines werden gebaut..."', '"Synthesizing research insights..."'],
+        ['"Optimizing neural nets..."', '"Refining interaction flows..."'],
+        ['"Kaffee-Status: KRITISCH"', '"Double-double status: critical"'],
+        ['"Analyzing market shifts..."', '"Studying user behavior..."'],
+        ['"Deploying to the moon..."', '"Shipping to devs to ruin..."'],
+        ['"Debugging the matrix..."', '"Untangling complex flows..."'],
+        ['"Cloud-Architectuur wordt geladen..."', '"Design system loading..."'],
+        ['"Analysing business value..."', '"Designing for clarity..."'],
+        ['"Systeem aan het optimaliseren..."', '"Improving product usability..."'],
+        ['"Ready for deployment"', '"Ready for collaboration"'],
+        ['"Warten auf Input..."', '"Listening to users..."'],
+        ['"Data-gedreven besluitvorming"', '"Evidence-led design decisions"']
+      ];
+      statusPairs.forEach(([from, to]) => { js = js.replace(from, to); });
+      js = js.replace('> Booting G.K. Portfolio Kernel v2.0...', '> Booting GSK Portfolio Kernel v2.0...');
+      const moduleUrl = URL.createObjectURL(new Blob([js], { type: 'text/javascript' }));
+      await import(moduleUrl);
     })().catch((error) => {
       document.body.innerHTML = `<pre style="font:16px/1.5 system-ui; padding:24px; white-space:pre-wrap;">Unable to load preview. ${error}</pre>`;
     });
